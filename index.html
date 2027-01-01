@@ -4,154 +4,366 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Srinivasa Tobacco Shop</title>
-<meta name="claude:search" content="Simple website for Srinivasa Tobacco Shop, a family-run local shop on Kovvur Main Road, West Godavari. Shows opening hours with a lunch break, the four types of products stocked, a phone number to call or WhatsApp, and an adults-only 18+ notice. Warm earthy design, mobile friendly.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="Srinivasa Tobacco Shop, Kovvur Main Road, West Godavari. Opening hours, products, and order by WhatsApp. Adults 18+ only.">
 <style>
 :root{
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-  --bg:#faf5ec; --surface:#fff; --text:#2b1d12; --muted:#6f5d4c;
-  --accent:#8a4b1f; --accent-2:#c9893f; --line:#e6d9c5; --hero:#3b2314; --hero-text:#f7ead7;
+  --bg:#f3efe4; --ink:#22251a; --leaf:#3b4a1f; --leaf-dark:#2a3516; --ochre:#b9812a;
+  --card:#fbf9f2; --line:#d6cfb8; --muted:#5d5f4e; --wa:#1f7a4d;
+  --sans:"Trebuchet MS",Verdana,"Noto Sans Telugu","Noto Sans Devanagari","Nirmala UI","Gautami","Mangal",sans-serif;
+  --serif:Georgia,"Times New Roman","Noto Sans Telugu","Noto Sans Devanagari","Nirmala UI","Gautami","Mangal",serif;
 }
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#17100a; --surface:#231910; --text:#f3e7d6; --muted:#b9a58e;
-    --accent:#d9974e; --accent-2:#e8b36f; --line:#3a2b1d; --hero:#0f0a06; --hero-text:#f7ead7;
-  }
+  :root{--bg:#1b1e14; --ink:#efeada; --leaf:#8fa656; --leaf-dark:#c5d58e; --ochre:#d9a54d; --card:#252a1a; --line:#3d4429; --muted:#aeb098; --wa:#3fae77;}
 }
-:root[data-theme="dark"]{
-  --bg:#17100a; --surface:#231910; --text:#f3e7d6; --muted:#b9a58e;
-  --accent:#d9974e; --accent-2:#e8b36f; --line:#3a2b1d; --hero:#0f0a06; --hero-text:#f7ead7;
-}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6}
-.hero{background:linear-gradient(160deg,var(--hero),#6b3a1a);color:var(--hero-text);text-align:center;padding:64px 20px 56px}
-.badge{display:inline-block;border:1px solid var(--accent-2);color:var(--accent-2);border-radius:99px;padding:4px 14px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(34px,8vw,56px);margin:18px 0 8px;line-height:1.15}
-.hero p{margin:0 auto;max-width:480px;opacity:.9}
-.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
-.btn{display:inline-block;padding:12px 24px;border-radius:99px;font-weight:600;text-decoration:none;font-size:16px}
-.btn.primary{background:var(--accent-2);color:#2b1d12}
-.btn.ghost{border:1.5px solid var(--hero-text);color:var(--hero-text)}
-main{max-width:860px;margin:0 auto;padding:40px 20px}
-h2{font-family:'Playfair Display',Georgia,serif;font-size:28px;margin:40px 0 16px;color:var(--accent)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 16px;text-align:center}
-.card .dot{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--accent-2),var(--accent));margin:0 auto 12px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;font-family:'Playfair Display',serif}
-.card h3{margin:0;font-size:18px}
-.hours{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px 22px}
-.row{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px dashed var(--line)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 var(--serif);
+  padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+h1,h2,h3{font-family:var(--sans);line-height:1.3;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{background:var(--leaf-dark);color:#f3efe4;padding:20px 0 40px}
+@media (prefers-color-scheme: dark){header{background:#12150c;color:#efeada}}
+header h1{font-size:clamp(2rem,7vw,3rem);margin:18px 0 10px}
+header p{margin:0 0 22px;max-width:46ch;opacity:.92}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 20px;border-radius:6px;border:2px solid transparent;font:600 1rem var(--sans);
+  text-decoration:none;cursor:pointer;min-height:48px}
+.btn-main{background:var(--ochre);color:#1d1a10}
+.btn-line{border-color:currentColor;background:transparent;color:inherit}
+.btn:focus-visible,.prod:focus-visible,.choice:focus-visible,input:focus-visible,.lang:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+
+/* language switcher */
+.langs{display:flex;gap:8px;flex-wrap:wrap}
+.lang{padding:8px 14px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;font:600 .95rem var(--sans);cursor:pointer;min-height:44px}
+.lang[aria-pressed="true"]{background:var(--ochre);border-color:var(--ochre);color:#1d1a10}
+
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+h2{font-size:1.5rem;margin-bottom:6px}
+.hint{color:var(--muted);margin:0 0 18px}
+.prods{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.prod{display:flex;align-items:center;gap:14px;padding:16px;background:var(--card);border:2px solid var(--line);border-radius:10px;
+  font:600 1.15rem var(--sans);color:var(--ink);text-align:left;cursor:pointer;min-height:72px}
+.prod:hover{border-color:var(--leaf)}
+.prod i{font-style:normal;width:42px;height:42px;border-radius:50%;background:var(--leaf);color:#f3efe4;display:grid;place-items:center;flex:none}
+@media (prefers-color-scheme: dark){.prod i{color:#12150c}}
+dl{margin:0}
+.row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line)}
 .row:last-child{border:0}
-.row span:first-child{color:var(--muted)}
-.row strong{text-align:right}
-.status{margin-top:12px;font-weight:600}
-.open{color:#2e8b4f}.closed{color:#b3422b}
-.notice{margin-top:40px;border-left:5px solid var(--accent);background:var(--surface);border-radius:12px;padding:18px 20px}
-.notice b{color:var(--accent)}
-footer{text-align:center;color:var(--muted);font-size:14px;padding:28px 20px 40px}
-#gate{position:fixed;inset:0;background:var(--hero);color:var(--hero-text);z-index:50;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
-#gate.hide{display:none}
-#gate .box{max-width:380px}
-#gate .big{font-family:'Playfair Display',serif;font-size:64px;color:var(--accent-2);margin:0}
-#gate button{font:inherit;cursor:pointer;border:0;margin:6px}
-#gate .no{background:transparent;color:var(--hero-text);border:1.5px solid var(--hero-text);padding:12px 22px;border-radius:99px}
-#gate .yes{background:var(--accent-2);color:#2b1d12;padding:12px 22px;border-radius:99px;font-weight:600}
-#deny{display:none;margin-top:14px;color:#f0b49f}
+.row dt{color:var(--muted)} .row dd{margin:0;font-weight:bold;text-align:right}
+a{color:var(--leaf)}
+.note{font-size:.92rem;color:var(--muted)}
+footer{padding:28px 0 40px;font-size:.92rem;color:var(--muted)}
+
+/* order dialog */
+dialog{border:0;border-radius:12px;padding:0;width:min(440px,calc(100% - 28px));background:var(--card);color:var(--ink);
+  box-shadow:0 20px 60px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(10,12,6,.6)}
+.dlg{padding:24px}
+.dlg h3{font-size:1.35rem;margin-bottom:4px}
+.dlg .close{float:right;background:none;border:0;font-size:1.6rem;line-height:1;color:var(--muted);cursor:pointer;min-width:44px;min-height:44px;margin:-10px -10px 0 0}
+.choices{display:grid;gap:10px;margin-top:16px}
+.choice{padding:16px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);
+  font:600 1.1rem var(--sans);text-align:left;cursor:pointer}
+.choice:hover{border-color:var(--leaf)}
+.choice small{display:block;font:400 .9rem var(--serif);color:var(--muted)}
+label{display:block;font:600 1rem var(--sans);margin:16px 0 6px}
+input[type=number],input[type=text]{width:100%;padding:12px;font-size:1.1rem;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.err{color:#b3261e;font-size:.95rem;min-height:1.3em;margin:6px 0 0}
+@media (prefers-color-scheme: dark){.err{color:#ff8a80}}
+.actions{display:flex;gap:10px;margin-top:14px}
+.actions .btn{flex:1;text-align:center}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-back{background:transparent;border-color:var(--line);color:var(--ink)}
+.hidden{display:none!important}
+
+/* age gate */
+#gate{position:fixed;inset:0;z-index:50;background:var(--leaf-dark);color:#f3efe4;display:grid;place-items:center;padding:24px;text-align:center;overflow:auto}
+@media (prefers-color-scheme: dark){#gate{background:#12150c;color:#efeada}}
+#gate .box{max-width:400px}
+#gate .langs{justify-content:center;margin-bottom:18px}
+#gate .big{font:700 3rem var(--sans);color:var(--ochre)}
+#gate h2{margin:6px 0 10px}
+#gate .btns{justify-content:center;margin-top:20px}
+#sorry{margin-top:16px;color:#ffb4a8}
+@media (max-width:420px){.prods{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: no-preference){dialog[open]{animation:pop .15s ease-out}@keyframes pop{from{transform:translateY(8px);opacity:0}}}
 </style>
 </head>
 <body>
 
-<div id="gate">
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
   <div class="box">
-    <p class="big">18+</p>
-    <h2 style="color:var(--hero-text);margin:8px 0">Adults only</h2>
-    <p>This website is for people aged 18 and above. Please confirm your age to continue.</p>
-    <button class="yes" id="yes">I am 18 or older</button>
-    <button class="no" id="no">I am under 18</button>
-    <p id="deny">Sorry, you cannot enter this website.</p>
+    <div class="langs" role="group" aria-label="Language"></div>
+    <div class="big">18+</div>
+    <h2 id="gt" data-i18n="gate_title"></h2>
+    <p data-i18n="gate_text"></p>
+    <div class="btns">
+      <button class="btn btn-main" id="yes" data-i18n="yes"></button>
+      <button class="btn btn-line" id="no" data-i18n="no"></button>
+    </div>
+    <p id="sorry" class="hidden" data-i18n="sorry"></p>
   </div>
 </div>
 
-<header class="hero">
-  <span class="badge">Family-run local shop</span>
-  <h1>Srinivasa Tobacco Shop</h1>
-  <p>Your trusted neighbourhood shop on Kovvur Main Road, in front of Apollo Pharmacy. Visit us in person, or call to ask what is available.</p>
-  <div class="btns">
-    <a class="btn primary" href="tel:+919030416660">Call to order: 90304 16660</a>
-    <a class="btn ghost" href="https://wa.me/919030416660">WhatsApp</a>
+<header>
+  <div class="wrap">
+    <div class="langs" role="group" aria-label="Language"></div>
+    <h1>Srinivasa Tobacco Shop</h1>
+    <p data-i18n="hero"></p>
+    <div class="btns">
+      <a class="btn btn-main" href="#order" data-i18n="cta_order"></a>
+      <a class="btn btn-line" href="tel:+919030416660" data-i18n="cta_call"></a>
+    </div>
   </div>
 </header>
 
-<main>
-  <h2>What we stock</h2>
-  <div class="grid">
-    <div class="card"><div class="dot">S</div><h3>Sebari</h3></div>
-    <div class="card"><div class="dot">L</div><h3>Lanka</h3></div>
-    <div class="card"><div class="dot">G</div><h3>Garapa</h3></div>
-    <div class="card"><div class="dot">P</div><h3>Pataku</h3></div>
-  </div>
+<main class="wrap">
+  <section id="order">
+    <h2 data-i18n="cta_order"></h2>
+    <p class="hint" data-i18n="order_hint"></p>
+    <div class="prods">
+      <button class="prod" data-name="Sebari"><i></i><span></span></button>
+      <button class="prod" data-name="Lanka"><i></i><span></span></button>
+      <button class="prod" data-name="Garapa"><i></i><span></span></button>
+      <button class="prod" data-name="Pataku"><i></i><span></span></button>
+    </div>
+    <p class="note" style="margin-top:16px" data-i18n="order_note"></p>
+  </section>
 
-  <h2>Opening hours</h2>
-  <div class="hours">
-    <div class="row"><span>Morning</span><strong>7:30 AM – 1:00 PM</strong></div>
-    <div class="row"><span>Lunch break</span><strong>1:00 PM – 2:00 PM</strong></div>
-    <div class="row"><span>Afternoon &amp; evening</span><strong>2:00 PM – 8:30 PM</strong></div>
-  </div>
-  <p class="status" id="status"></p>
+  <section>
+    <h2 data-i18n="hours_h"></h2>
+    <dl style="margin-top:12px">
+      <div class="row"><dt data-i18n="morning"></dt><dd>7:30 AM – 1:00 PM</dd></div>
+      <div class="row"><dt data-i18n="lunch"></dt><dd>1:00 PM – 2:00 PM</dd></div>
+      <div class="row"><dt data-i18n="evening"></dt><dd>2:00 PM – 8:30 PM</dd></div>
+    </dl>
+  </section>
 
-  <h2>How to order</h2>
-  <div class="hours" style="padding:20px 22px">
-    <div class="row" style="border:0;padding:0 0 12px"><span>Step 1</span><strong>Call us on 90304 16660</strong></div>
-    <div class="row" style="border:0;padding:0 0 12px"><span>Step 2</span><strong>Tell us what you need</strong></div>
-    <div class="row" style="border:0;padding:0"><span>Step 3</span><strong>Collect at the shop or get it by post</strong></div>
-  </div>
-  <p style="color:var(--muted);font-size:14px;margin:10px 4px 0">Please call during shop hours. Orders are for adults aged 18+ only. For orders by post, we will ask for your address and a proof of age (such as Aadhaar), and we will confirm the details with you by phone before sending.</p>
-
-  <h2>Find us</h2>
-  <div class="hours">
-    <div class="row"><span>Address</span><strong>Kovvur Main Road, in front of Apollo Pharmacy</strong></div>
-    <div class="row"><span>Town</span><strong>Kovvur, West Godavari</strong></div>
-    <div class="row"><span>PIN code</span><strong>534350</strong></div>
-  </div>
-  <div class="btns" style="justify-content:flex-start">
-    <a class="btn primary" style="background:var(--accent);color:#fff" href="https://www.google.com/maps/search/?api=1&query=Apollo+Pharmacy+Kovvur+Main+Road+534350">Open in Google Maps</a>
-  </div>
-
-  <h2>Contact</h2>
-  <div class="hours">
-    <div class="row"><span>Phone</span><strong><a href="tel:+919030416660" style="color:var(--accent);text-decoration:none">90304 16660</a></strong></div>
-    <div class="row"><span>WhatsApp</span><strong><a href="https://wa.me/919030416660" style="color:var(--accent);text-decoration:none">Message us</a></strong></div>
-  </div>
-
-  <div class="notice">
-    <b>Notice: 18+ only.</b> Tobacco products are sold only to adults aged 18 and above. Tobacco use is harmful to health.
-  </div>
+  <section>
+    <h2 data-i18n="find_h"></h2>
+    <dl style="margin-top:12px">
+      <div class="row"><dt data-i18n="address"></dt><dd data-i18n="address_v"></dd></div>
+      <div class="row"><dt data-i18n="town"></dt><dd data-i18n="town_v"></dd></div>
+      <div class="row"><dt data-i18n="pin"></dt><dd>534350</dd></div>
+      <div class="row"><dt data-i18n="phone"></dt><dd><a href="tel:+919030416660">90304 16660</a></dd></div>
+    </dl>
+    <p><a data-i18n="maps" href="https://www.google.com/maps/search/?api=1&query=Apollo+Pharmacy+Kovvur+Main+Road+534350"></a></p>
+  </section>
 </main>
 
-<footer>© <span id="yr"></span> Srinivasa Tobacco Shop</footer>
+<footer>
+  <div class="wrap">
+    <p data-i18n="notice"></p>
+    <div>© Srinivasa Tobacco Shop</div>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="dlg">
+    <button class="close" id="x" data-i18n-aria="close">×</button>
+    <h3 id="dt"></h3>
+
+    <div id="s1">
+      <p class="hint" style="margin:0" data-i18n="what"></p>
+      <div class="choices">
+        <button class="choice" data-kind="chuta"><span data-i18n="chuta"></span><small data-i18n="chuta_s"></small></button>
+        <button class="choice" data-kind="pogaku"><span data-i18n="pogaku"></span><small data-i18n="pogaku_s"></small></button>
+      </div>
+    </div>
+
+    <div id="s2" class="hidden">
+      <label for="qty" id="qlabel"></label>
+      <input type="number" id="qty" inputmode="numeric" min="1" step="1">
+      <label for="cname" data-i18n="name_l"></label>
+      <input type="text" id="cname" autocomplete="name" data-i18n-ph="name_ph">
+      <p class="err" id="err" role="alert"></p>
+      <div class="actions">
+        <button class="btn btn-back" id="back" data-i18n="back"></button>
+        <button class="btn btn-wa" id="send" data-i18n="send"></button>
+      </div>
+    </div>
+  </div>
+</dialog>
 
 <script>
 (function(){
-  var gate=document.getElementById('gate');
-  try{ if(sessionStorage.getItem('age18')==='1') gate.classList.add('hide'); }catch(e){}
-  document.getElementById('yes').onclick=function(){
-    gate.classList.add('hide');
-    try{ sessionStorage.setItem('age18','1'); }catch(e){}
-  };
-  document.getElementById('no').onclick=function(){
-    document.getElementById('deny').style.display='block';
-  };
-  document.getElementById('yr').textContent=new Date().getFullYear();
+  var SHOP = "919030416660"; // shop WhatsApp number (country code + number)
 
-  var now=new Date(), m=now.getHours()*60+now.getMinutes();
-  var open=(m>=450&&m<780)||(m>=840&&m<1230);
-  var el=document.getElementById('status');
-  if(open){ el.className='status open'; el.textContent='● Open now'; }
-  else if(m>=780&&m<840){ el.className='status closed'; el.textContent='● Lunch break, reopens at 2:00 PM'; }
-  else { el.className='status closed'; el.textContent='● Closed now'; }
+  var T = {
+    en:{
+      gate_title:"Adults only",
+      gate_text:"This website is for people aged 18 and above. Please confirm your age to continue.",
+      yes:"I am 18 or older", no:"I am under 18",
+      sorry:"Sorry, you cannot enter this website.",
+      hero:"Your trusted neighbourhood shop on Kovvur Main Road, in front of Apollo Pharmacy. Order here and we will get it ready for you.",
+      cta_order:"Place an order", cta_call:"Call 90304 16660",
+      order_hint:"Tap the type you want.",
+      order_note:"Your order goes to the shop on WhatsApp. We will call you to confirm before you collect it. For orders by post we will ask for your address and a proof of age (such as Aadhaar).",
+      hours_h:"Opening hours", morning:"Morning", lunch:"Lunch break", evening:"Afternoon and evening",
+      find_h:"Find us", address:"Address", address_v:"Kovvur Main Road, in front of Apollo Pharmacy",
+      town:"Town", town_v:"Kovvur, West Godavari", pin:"PIN code", phone:"Phone",
+      maps:"Open in Google Maps",
+      notice:"Notice: 18+ only. Tobacco products are sold only to adults aged 18 and above. Tobacco use is harmful to health.",
+      what:"What do you want?",
+      chuta:"Chuta", chuta_s:"Cigar, counted in pieces",
+      pogaku:"Pogaku", pogaku_s:"Tobacco leaf, counted in grams",
+      q_chuta:"How many chuta do you need?", q_pogaku:"How many grams of pogaku do you need?",
+      ph_chuta:"Number of chuta", ph_pogaku:"Grams",
+      name_l:"Your name (optional)", name_ph:"Name",
+      err_chuta:"Enter how many chuta you need.", err_pogaku:"Enter how many grams you need.",
+      back:"Back", send:"Send on WhatsApp", close:"Close"
+    },
+    te:{
+      gate_title:"పెద్దలకు మాత్రమే",
+      gate_text:"ఈ వెబ్‌సైట్ 18 సంవత్సరాలు, అంతకంటే ఎక్కువ వయసు ఉన్నవారి కోసం. కొనసాగడానికి మీ వయసును నిర్ధారించండి.",
+      yes:"నాకు 18 లేదా ఎక్కువ వయసు", no:"నాకు 18 కంటే తక్కువ వయసు",
+      sorry:"క్షమించండి, మీరు ఈ వెబ్‌సైట్‌లోకి ప్రవేశించలేరు.",
+      hero:"కొవ్వూరు మెయిన్ రోడ్డులో, అపోలో ఫార్మసీ ఎదురుగా ఉన్న మీ నమ్మకమైన స్థానిక దుకాణం. ఇక్కడ ఆర్డర్ చేయండి, మేము సిద్ధం చేసి ఉంచుతాము.",
+      cta_order:"ఆర్డర్ చేయండి", cta_call:"కాల్ చేయండి 90304 16660",
+      order_hint:"మీకు కావలసిన రకాన్ని నొక్కండి.",
+      order_note:"మీ ఆర్డర్ వాట్సాప్ ద్వారా షాపుకు వెళ్తుంది. మీరు తీసుకోవడానికి ముందు నిర్ధారణ కోసం మేము కాల్ చేస్తాము. పోస్టు ద్వారా పంపాలంటే మీ చిరునామా, వయసు రుజువు (ఆధార్ వంటిది) అడుగుతాము.",
+      hours_h:"దుకాణం సమయాలు", morning:"ఉదయం", lunch:"భోజన విరామం", evening:"మధ్యాహ్నం, సాయంత్రం",
+      find_h:"మా చిరునామా", address:"చిరునామా", address_v:"కొవ్వూరు మెయిన్ రోడ్డు, అపోలో ఫార్మసీ ఎదురుగా",
+      town:"ఊరు", town_v:"కొవ్వూరు, పశ్చిమ గోదావరి", pin:"పిన్ కోడ్", phone:"ఫోన్",
+      maps:"గూగుల్ మ్యాప్స్‌లో తెరవండి",
+      notice:"గమనిక: 18+ మాత్రమే. పొగాకు ఉత్పత్తులు 18 సంవత్సరాలు, అంతకంటే ఎక్కువ వయసు ఉన్నవారికి మాత్రమే అమ్ముతాము. పొగాకు వాడకం ఆరోగ్యానికి హానికరం.",
+      what:"మీకు ఏమి కావాలి?",
+      chuta:"చుట్ట", chuta_s:"లెక్క ముక్కల్లో",
+      pogaku:"పొగాకు", pogaku_s:"లెక్క గ్రాముల్లో",
+      q_chuta:"ఎన్ని చుట్టలు కావాలి?", q_pogaku:"ఎన్ని గ్రాముల పొగాకు కావాలి?",
+      ph_chuta:"చుట్టల సంఖ్య", ph_pogaku:"గ్రాములు",
+      name_l:"మీ పేరు (ఐచ్ఛికం)", name_ph:"పేరు",
+      err_chuta:"ఎన్ని చుట్టలు కావాలో నమోదు చేయండి.", err_pogaku:"ఎన్ని గ్రాములు కావాలో నమోదు చేయండి.",
+      back:"వెనుకకు", send:"వాట్సాప్‌లో పంపండి", close:"మూసివేయండి"
+    },
+    hi:{
+      gate_title:"केवल वयस्कों के लिए",
+      gate_text:"यह वेबसाइट 18 वर्ष और उससे अधिक उम्र के लोगों के लिए है। आगे बढ़ने के लिए अपनी उम्र की पुष्टि करें।",
+      yes:"मेरी उम्र 18 या उससे अधिक है", no:"मेरी उम्र 18 से कम है",
+      sorry:"क्षमा करें, आप इस वेबसाइट में प्रवेश नहीं कर सकते।",
+      hero:"कोव्वूर मेन रोड पर, अपोलो फार्मेसी के सामने आपकी भरोसेमंद स्थानीय दुकान। यहाँ ऑर्डर करें, हम तैयार रखेंगे।",
+      cta_order:"ऑर्डर करें", cta_call:"कॉल करें 90304 16660",
+      order_hint:"अपनी पसंद का प्रकार चुनें।",
+      order_note:"आपका ऑर्डर व्हाट्सऐप से दुकान तक जाता है। लेने से पहले पुष्टि के लिए हम कॉल करेंगे। डाक से भेजने के लिए हम आपका पता और उम्र का प्रमाण (जैसे आधार) माँगेंगे।",
+      hours_h:"दुकान का समय", morning:"सुबह", lunch:"भोजन अवकाश", evening:"दोपहर और शाम",
+      find_h:"हमारा पता", address:"पता", address_v:"कोव्वूर मेन रोड, अपोलो फार्मेसी के सामने",
+      town:"शहर", town_v:"कोव्वूर, पश्चिम गोदावरी", pin:"पिन कोड", phone:"फ़ोन",
+      maps:"गूगल मैप्स में खोलें",
+      notice:"सूचना: केवल 18+। तंबाकू उत्पाद केवल 18 वर्ष और उससे अधिक उम्र के वयस्कों को बेचे जाते हैं। तंबाकू का सेवन स्वास्थ्य के लिए हानिकारक है।",
+      what:"आपको क्या चाहिए?",
+      chuta:"चुट्टा", chuta_s:"गिनती नग में",
+      pogaku:"तंबाकू (पोगाकु)", pogaku_s:"वज़न ग्राम में",
+      q_chuta:"कितने चुट्टे चाहिए?", q_pogaku:"कितने ग्राम तंबाकू चाहिए?",
+      ph_chuta:"चुट्टों की संख्या", ph_pogaku:"ग्राम",
+      name_l:"आपका नाम (वैकल्पिक)", name_ph:"नाम",
+      err_chuta:"कितने चुट्टे चाहिए, संख्या डालें।", err_pogaku:"कितने ग्राम चाहिए, संख्या डालें।",
+      back:"वापस", send:"व्हाट्सऐप पर भेजें", close:"बंद करें"
+    }
+  };
+  var NAMES = {en:"English", te:"తెలుగు", hi:"हिन्दी"};
+  // Product names shown on the site in each language. Please check the spellings.
+  var PN = {
+    en:{Sebari:"Sebari", Lanka:"Lanka", Garapa:"Garapa", Pataku:"Pataku"},
+    te:{Sebari:"సెబారి", Lanka:"లంక", Garapa:"గరప", Pataku:"పాతకు"},
+    hi:{Sebari:"सेबारी", Lanka:"लंका", Garapa:"गरपा", Pataku:"पातकू"}
+  };
+  var TE_NAMES = PN.te; // the WhatsApp message always uses the Telugu names
+
+  var $ = function(id){return document.getElementById(id)};
+  var gate=$("gate"), dlg=$("dlg");
+  var product="", kind="", lang="en";
+
+  function pickInitial(){
+    var s=null;
+    try{ s=localStorage.getItem("lang"); }catch(e){}
+    if(s && T[s]) return s;
+    var n=(navigator.language||"en").slice(0,2).toLowerCase();
+    return T[n] ? n : "en";
+  }
+
+  function apply(){
+    var d=T[lang];
+    document.documentElement.lang=lang;
+    document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent=d[el.dataset.i18n]; });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function(el){ el.placeholder=d[el.dataset.i18nPh]; });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function(el){ el.setAttribute("aria-label", d[el.dataset.i18nAria]); });
+    document.querySelectorAll(".lang").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.l===lang ? "true":"false"); });
+    document.querySelectorAll(".prod").forEach(function(b){
+      var nm=PN[lang][b.dataset.name];
+      b.querySelector("i").textContent=nm.charAt(0);
+      b.querySelector("span").textContent=nm;
+    });
+    if(product){ $("dt").textContent=PN[lang][product]; }
+    if(kind){ setQuestion(); }
+  }
+
+  function setQuestion(){
+    var d=T[lang];
+    $("qlabel").textContent = d["q_"+kind];
+    $("qty").placeholder = d["ph_"+kind];
+  }
+
+  function setLang(l){
+    lang=l;
+    try{ localStorage.setItem("lang", l); }catch(e){}
+    apply();
+  }
+
+  // build language buttons
+  document.querySelectorAll(".langs").forEach(function(box){
+    Object.keys(NAMES).forEach(function(k){
+      var b=document.createElement("button");
+      b.type="button"; b.className="lang"; b.dataset.l=k; b.textContent=NAMES[k];
+      b.onclick=function(){ setLang(k); };
+      box.appendChild(b);
+    });
+  });
+
+  // age gate
+  try{ if(sessionStorage.getItem("adult")==="1") gate.classList.add("hidden"); }catch(e){}
+  $("yes").onclick=function(){ gate.classList.add("hidden"); try{sessionStorage.setItem("adult","1")}catch(e){} };
+  $("no").onclick=function(){ $("sorry").classList.remove("hidden"); };
+
+  // open order dialog
+  document.querySelectorAll(".prod").forEach(function(b){
+    b.onclick=function(){
+      product=b.dataset.name; kind="";
+      $("dt").textContent=PN[lang][product];
+      $("s1").classList.remove("hidden"); $("s2").classList.add("hidden");
+      $("qty").value=""; $("err").textContent="";
+      dlg.showModal();
+    };
+  });
+  $("x").onclick=function(){dlg.close()};
+  dlg.addEventListener("click",function(e){ if(e.target===dlg) dlg.close(); });
+
+  document.querySelectorAll(".choice").forEach(function(b){
+    b.onclick=function(){
+      kind=b.dataset.kind;
+      setQuestion();
+      $("s1").classList.add("hidden"); $("s2").classList.remove("hidden");
+      $("qty").focus();
+    };
+  });
+  $("back").onclick=function(){ $("s2").classList.add("hidden"); $("s1").classList.remove("hidden"); $("err").textContent=""; kind=""; };
+
+  // submit -> WhatsApp (message is always in Telugu, so the shop owner can read it)
+  $("send").onclick=function(){
+    var n=parseInt($("qty").value,10);
+    if(!n||n<1){ $("err").textContent=T[lang]["err_"+kind]; $("qty").focus(); return; }
+    var name=$("cname").value.trim();
+    var what = kind==="chuta" ? (n+" చుట్టలు") : (n+" గ్రాముల పొగాకు");
+    var msg = "నమస్కారం, నాకు ఆర్డర్ కావాలి:\n" +
+              "రకం: " + (TE_NAMES[product] || product) + "\n" +
+              "కావలసినది: " + what + "\n" +
+              (name ? "పేరు: " + name + "\n" : "") +
+              "(షాప్ వెబ్‌సైట్ నుండి పంపబడింది)";
+    window.open("https://wa.me/"+SHOP+"?text="+encodeURIComponent(msg), "_blank", "noopener");
+    dlg.close();
+  };
+
+  lang=pickInitial();
+  apply();
 })();
 </script>
 </body>
